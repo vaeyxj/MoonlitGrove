@@ -1,0 +1,2070 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "萤森 · Scene v1",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "version": {
+      "const": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 2147483647,
+      "default": 1
+    },
+    "size": {
+      "type": "array",
+      "minItems": 2,
+      "maxItems": 2,
+      "items": {
+        "type": "number",
+        "minimum": 12,
+        "maximum": 64
+      },
+      "default": [
+        28,
+        22
+      ]
+    },
+    "time": {
+      "enum": [
+        "morning",
+        "day",
+        "sunset",
+        "night"
+      ]
+    },
+    "season": {
+      "enum": [
+        "spring",
+        "summer",
+        "autumn",
+        "winter"
+      ]
+    },
+    "wind": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "objects": {
+      "type": "array",
+      "maxItems": 500,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z_\\u3400-\\u9fff][a-zA-Z0-9_.\\u3400-\\u9fff-]{0,63}$"
+              },
+              "type": {
+                "const": "cottage"
+              },
+              "tag": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "data": {
+                "type": "object"
+              },
+              "at": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number",
+                  "minimum": -64,
+                  "maximum": 64
+                }
+              },
+              "yaw": {
+                "type": "integer",
+                "minimum": -360,
+                "maximum": 360,
+                "default": 0,
+                "title": "朝向"
+              },
+              "width": {
+                "type": "number",
+                "minimum": 1.8,
+                "maximum": 7,
+                "default": 3.35,
+                "title": "面宽"
+              },
+              "depth": {
+                "type": "number",
+                "minimum": 1.8,
+                "maximum": 7,
+                "default": 2.6,
+                "title": "进深"
+              },
+              "floors": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 4,
+                "default": 1,
+                "title": "层数"
+              },
+              "roof": {
+                "type": "string",
+                "enum": [
+                  "clay",
+                  "slate",
+                  "moss",
+                  "plum"
+                ],
+                "default": "clay",
+                "title": "屋面"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "at"
+            ],
+            "title": "乡舍"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z_\\u3400-\\u9fff][a-zA-Z0-9_.\\u3400-\\u9fff-]{0,63}$"
+              },
+              "type": {
+                "const": "inn"
+              },
+              "tag": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "data": {
+                "type": "object"
+              },
+              "at": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number",
+                  "minimum": -64,
+                  "maximum": 64
+                }
+              },
+              "yaw": {
+                "type": "integer",
+                "minimum": -360,
+                "maximum": 360,
+                "default": 0,
+                "title": "朝向"
+              },
+              "width": {
+                "type": "number",
+                "minimum": 1.8,
+                "maximum": 7,
+                "default": 4.2,
+                "title": "面宽"
+              },
+              "depth": {
+                "type": "number",
+                "minimum": 1.8,
+                "maximum": 7,
+                "default": 3,
+                "title": "进深"
+              },
+              "floors": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 4,
+                "default": 2,
+                "title": "层数"
+              },
+              "roof": {
+                "type": "string",
+                "enum": [
+                  "clay",
+                  "slate",
+                  "moss",
+                  "plum"
+                ],
+                "default": "moss",
+                "title": "屋面"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "at"
+            ],
+            "title": "旅店"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z_\\u3400-\\u9fff][a-zA-Z0-9_.\\u3400-\\u9fff-]{0,63}$"
+              },
+              "type": {
+                "const": "tower"
+              },
+              "tag": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "data": {
+                "type": "object"
+              },
+              "at": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number",
+                  "minimum": -64,
+                  "maximum": 64
+                }
+              },
+              "yaw": {
+                "type": "integer",
+                "minimum": -360,
+                "maximum": 360,
+                "default": 0,
+                "title": "朝向"
+              },
+              "width": {
+                "type": "number",
+                "minimum": 1.8,
+                "maximum": 4.5,
+                "default": 2.6,
+                "title": "直径"
+              },
+              "floors": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 4,
+                "default": 3,
+                "title": "层数"
+              },
+              "roof": {
+                "type": "string",
+                "enum": [
+                  "clay",
+                  "slate",
+                  "moss",
+                  "plum"
+                ],
+                "default": "slate",
+                "title": "屋面"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "at"
+            ],
+            "title": "圆塔"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z_\\u3400-\\u9fff][a-zA-Z0-9_.\\u3400-\\u9fff-]{0,63}$"
+              },
+              "type": {
+                "const": "keep"
+              },
+              "tag": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "data": {
+                "type": "object"
+              },
+              "at": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number",
+                  "minimum": -64,
+                  "maximum": 64
+                }
+              },
+              "yaw": {
+                "type": "integer",
+                "minimum": -360,
+                "maximum": 360,
+                "default": 0,
+                "title": "朝向"
+              },
+              "width": {
+                "type": "number",
+                "minimum": 1.8,
+                "maximum": 7,
+                "default": 4.2,
+                "title": "面宽"
+              },
+              "depth": {
+                "type": "number",
+                "minimum": 1.8,
+                "maximum": 7,
+                "default": 3.5,
+                "title": "进深"
+              },
+              "floors": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 4,
+                "default": 3,
+                "title": "层数"
+              },
+              "roof": {
+                "type": "string",
+                "enum": [
+                  "clay",
+                  "slate",
+                  "moss",
+                  "plum"
+                ],
+                "default": "clay",
+                "title": "屋面"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "at"
+            ],
+            "title": "方堡"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z_\\u3400-\\u9fff][a-zA-Z0-9_.\\u3400-\\u9fff-]{0,63}$"
+              },
+              "type": {
+                "const": "mill"
+              },
+              "tag": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "data": {
+                "type": "object"
+              },
+              "at": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number",
+                  "minimum": -64,
+                  "maximum": 64
+                }
+              },
+              "yaw": {
+                "type": "integer",
+                "minimum": -360,
+                "maximum": 360,
+                "default": 0,
+                "title": "朝向"
+              },
+              "width": {
+                "type": "number",
+                "minimum": 1.8,
+                "maximum": 4.5,
+                "default": 3,
+                "title": "直径"
+              },
+              "floors": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 4,
+                "default": 2,
+                "title": "层数"
+              },
+              "roof": {
+                "type": "string",
+                "enum": [
+                  "clay",
+                  "slate",
+                  "moss",
+                  "plum"
+                ],
+                "default": "plum",
+                "title": "屋面"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "at"
+            ],
+            "title": "风车"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z_\\u3400-\\u9fff][a-zA-Z0-9_.\\u3400-\\u9fff-]{0,63}$"
+              },
+              "type": {
+                "const": "wall"
+              },
+              "tag": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "data": {
+                "type": "object"
+              },
+              "points": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number",
+                    "minimum": -64,
+                    "maximum": 64
+                  }
+                },
+                "minItems": 2,
+                "maxItems": 64
+              },
+              "width": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 1.25,
+                "default": 0.52,
+                "title": "宽度"
+              },
+              "height": {
+                "type": "number",
+                "minimum": 1.35,
+                "maximum": 4.5,
+                "default": 1.85,
+                "title": "高度"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "points"
+            ],
+            "title": "城墙"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z_\\u3400-\\u9fff][a-zA-Z0-9_.\\u3400-\\u9fff-]{0,63}$"
+              },
+              "type": {
+                "const": "fence"
+              },
+              "tag": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "data": {
+                "type": "object"
+              },
+              "points": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number",
+                    "minimum": -64,
+                    "maximum": 64
+                  }
+                },
+                "minItems": 2,
+                "maxItems": 64
+              },
+              "width": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 1.25,
+                "default": 0.15,
+                "title": "宽度"
+              },
+              "height": {
+                "type": "number",
+                "minimum": 0.45,
+                "maximum": 1.6,
+                "default": 0.86,
+                "title": "高度"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "points"
+            ],
+            "title": "围栏"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z_\\u3400-\\u9fff][a-zA-Z0-9_.\\u3400-\\u9fff-]{0,63}$"
+              },
+              "type": {
+                "const": "bridge"
+              },
+              "tag": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "data": {
+                "type": "object"
+              },
+              "points": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number",
+                    "minimum": -64,
+                    "maximum": 64
+                  }
+                },
+                "minItems": 2,
+                "maxItems": 64
+              },
+              "width": {
+                "type": "number",
+                "minimum": 0.85,
+                "maximum": 4,
+                "default": 1.65,
+                "title": "宽度"
+              },
+              "height": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 1,
+                "default": 0.38,
+                "title": "拱高"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "points"
+            ],
+            "title": "拱桥"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z_\\u3400-\\u9fff][a-zA-Z0-9_.\\u3400-\\u9fff-]{0,63}$"
+              },
+              "type": {
+                "const": "ruin"
+              },
+              "tag": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "data": {
+                "type": "object"
+              },
+              "points": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number",
+                    "minimum": -64,
+                    "maximum": 64
+                  }
+                },
+                "minItems": 2,
+                "maxItems": 64
+              },
+              "width": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 1.25,
+                "default": 0.66,
+                "title": "宽度"
+              },
+              "height": {
+                "type": "number",
+                "minimum": 1.35,
+                "maximum": 4.5,
+                "default": 2.4,
+                "title": "高度"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "points"
+            ],
+            "title": "残垣"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z_\\u3400-\\u9fff][a-zA-Z0-9_.\\u3400-\\u9fff-]{0,63}$"
+              },
+              "type": {
+                "const": "path"
+              },
+              "tag": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "data": {
+                "type": "object"
+              },
+              "points": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number",
+                    "minimum": -64,
+                    "maximum": 64
+                  }
+                },
+                "minItems": 2,
+                "maxItems": 64
+              },
+              "width": {
+                "type": "number",
+                "minimum": 0.4,
+                "maximum": 4,
+                "default": 1.35,
+                "title": "路宽"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "points"
+            ],
+            "title": "小径"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z_\\u3400-\\u9fff][a-zA-Z0-9_.\\u3400-\\u9fff-]{0,63}$"
+              },
+              "type": {
+                "const": "river"
+              },
+              "tag": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "data": {
+                "type": "object"
+              },
+              "points": {
+                "type": "array",
+                "items": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number",
+                    "minimum": -64,
+                    "maximum": 64
+                  }
+                },
+                "minItems": 2,
+                "maxItems": 64
+              },
+              "width": {
+                "type": "number",
+                "minimum": 0.7,
+                "maximum": 7,
+                "default": 2.4,
+                "title": "河宽"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "points"
+            ],
+            "title": "河流"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z_\\u3400-\\u9fff][a-zA-Z0-9_.\\u3400-\\u9fff-]{0,63}$"
+              },
+              "type": {
+                "const": "pond"
+              },
+              "tag": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "data": {
+                "type": "object"
+              },
+              "at": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number",
+                  "minimum": -64,
+                  "maximum": 64
+                }
+              },
+              "radius": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 16,
+                "default": 2,
+                "title": "半径"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "at"
+            ],
+            "title": "池塘"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z_\\u3400-\\u9fff][a-zA-Z0-9_.\\u3400-\\u9fff-]{0,63}$"
+              },
+              "type": {
+                "const": "hill"
+              },
+              "tag": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "data": {
+                "type": "object"
+              },
+              "at": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number",
+                  "minimum": -64,
+                  "maximum": 64
+                }
+              },
+              "radius": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 16,
+                "default": 4,
+                "title": "半径"
+              },
+              "height": {
+                "type": "number",
+                "minimum": -1.6,
+                "maximum": 3,
+                "default": 1,
+                "title": "高度"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "at"
+            ],
+            "title": "山丘"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z_\\u3400-\\u9fff][a-zA-Z0-9_.\\u3400-\\u9fff-]{0,63}$"
+              },
+              "type": {
+                "const": "grove"
+              },
+              "tag": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "data": {
+                "type": "object"
+              },
+              "at": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number",
+                  "minimum": -64,
+                  "maximum": 64
+                }
+              },
+              "species": {
+                "type": "string",
+                "enum": [
+                  "mixed",
+                  "fir",
+                  "birch",
+                  "bush"
+                ],
+                "default": "mixed",
+                "title": "树种"
+              },
+              "leaf": {
+                "type": "string",
+                "enum": [
+                  "season",
+                  "green",
+                  "mist",
+                  "amber",
+                  "rose"
+                ],
+                "default": "season",
+                "title": "叶色"
+              },
+              "scale": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 3,
+                "default": 1,
+                "title": "缩放"
+              },
+              "radius": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 16,
+                "default": 3,
+                "title": "半径"
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 60,
+                "default": 8,
+                "title": "数量"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "at"
+            ],
+            "title": "树林"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z_\\u3400-\\u9fff][a-zA-Z0-9_.\\u3400-\\u9fff-]{0,63}$"
+              },
+              "type": {
+                "const": "flowers"
+              },
+              "tag": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "data": {
+                "type": "object"
+              },
+              "at": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number",
+                  "minimum": -64,
+                  "maximum": 64
+                }
+              },
+              "color": {
+                "type": "string",
+                "enum": [
+                  "mixed",
+                  "white",
+                  "gold",
+                  "pink",
+                  "violet"
+                ],
+                "default": "mixed",
+                "title": "花色"
+              },
+              "scale": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 3,
+                "default": 1,
+                "title": "缩放"
+              },
+              "radius": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 16,
+                "default": 1.1,
+                "title": "半径"
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 300,
+                "default": 34,
+                "title": "数量"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "at"
+            ],
+            "title": "花丛"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z_\\u3400-\\u9fff][a-zA-Z0-9_.\\u3400-\\u9fff-]{0,63}$"
+              },
+              "type": {
+                "const": "rocks"
+              },
+              "tag": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "data": {
+                "type": "object"
+              },
+              "at": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number",
+                  "minimum": -64,
+                  "maximum": 64
+                }
+              },
+              "scale": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 3,
+                "default": 1,
+                "title": "缩放"
+              },
+              "radius": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 16,
+                "default": 1.3,
+                "title": "半径"
+              },
+              "count": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 60,
+                "default": 8,
+                "title": "数量"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "at"
+            ],
+            "title": "乱石"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z_\\u3400-\\u9fff][a-zA-Z0-9_.\\u3400-\\u9fff-]{0,63}$"
+              },
+              "type": {
+                "const": "fir"
+              },
+              "tag": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "data": {
+                "type": "object"
+              },
+              "at": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number",
+                  "minimum": -64,
+                  "maximum": 64
+                }
+              },
+              "yaw": {
+                "type": "integer",
+                "minimum": -360,
+                "maximum": 360,
+                "default": 0,
+                "title": "朝向"
+              },
+              "scale": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 3,
+                "default": 1,
+                "title": "缩放"
+              },
+              "leaf": {
+                "type": "string",
+                "enum": [
+                  "season",
+                  "green",
+                  "mist",
+                  "amber",
+                  "rose"
+                ],
+                "default": "season",
+                "title": "叶色"
+              },
+              "density": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 1.35,
+                "default": 1,
+                "title": "疏密"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "at"
+            ],
+            "title": "云杉"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z_\\u3400-\\u9fff][a-zA-Z0-9_.\\u3400-\\u9fff-]{0,63}$"
+              },
+              "type": {
+                "const": "birch"
+              },
+              "tag": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "data": {
+                "type": "object"
+              },
+              "at": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number",
+                  "minimum": -64,
+                  "maximum": 64
+                }
+              },
+              "yaw": {
+                "type": "integer",
+                "minimum": -360,
+                "maximum": 360,
+                "default": 0,
+                "title": "朝向"
+              },
+              "scale": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 3,
+                "default": 1,
+                "title": "缩放"
+              },
+              "leaf": {
+                "type": "string",
+                "enum": [
+                  "season",
+                  "green",
+                  "mist",
+                  "amber",
+                  "rose"
+                ],
+                "default": "season",
+                "title": "叶色"
+              },
+              "density": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 1.35,
+                "default": 1,
+                "title": "疏密"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "at"
+            ],
+            "title": "阔叶树"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z_\\u3400-\\u9fff][a-zA-Z0-9_.\\u3400-\\u9fff-]{0,63}$"
+              },
+              "type": {
+                "const": "bush"
+              },
+              "tag": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "data": {
+                "type": "object"
+              },
+              "at": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number",
+                  "minimum": -64,
+                  "maximum": 64
+                }
+              },
+              "yaw": {
+                "type": "integer",
+                "minimum": -360,
+                "maximum": 360,
+                "default": 0,
+                "title": "朝向"
+              },
+              "scale": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 3,
+                "default": 1,
+                "title": "缩放"
+              },
+              "leaf": {
+                "type": "string",
+                "enum": [
+                  "season",
+                  "green",
+                  "mist",
+                  "amber",
+                  "rose"
+                ],
+                "default": "season",
+                "title": "叶色"
+              },
+              "density": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 1.35,
+                "default": 1,
+                "title": "疏密"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "at"
+            ],
+            "title": "灌木"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z_\\u3400-\\u9fff][a-zA-Z0-9_.\\u3400-\\u9fff-]{0,63}$"
+              },
+              "type": {
+                "const": "rock"
+              },
+              "tag": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "data": {
+                "type": "object"
+              },
+              "at": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number",
+                  "minimum": -64,
+                  "maximum": 64
+                }
+              },
+              "yaw": {
+                "type": "integer",
+                "minimum": -360,
+                "maximum": 360,
+                "default": 0,
+                "title": "朝向"
+              },
+              "scale": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 3,
+                "default": 1,
+                "title": "缩放"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "at"
+            ],
+            "title": "山石"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z_\\u3400-\\u9fff][a-zA-Z0-9_.\\u3400-\\u9fff-]{0,63}$"
+              },
+              "type": {
+                "const": "well"
+              },
+              "tag": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "data": {
+                "type": "object"
+              },
+              "at": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number",
+                  "minimum": -64,
+                  "maximum": 64
+                }
+              },
+              "yaw": {
+                "type": "integer",
+                "minimum": -360,
+                "maximum": 360,
+                "default": 0,
+                "title": "朝向"
+              },
+              "scale": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 3,
+                "default": 1,
+                "title": "缩放"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "at"
+            ],
+            "title": "水井"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z_\\u3400-\\u9fff][a-zA-Z0-9_.\\u3400-\\u9fff-]{0,63}$"
+              },
+              "type": {
+                "const": "stall"
+              },
+              "tag": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "data": {
+                "type": "object"
+              },
+              "at": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number",
+                  "minimum": -64,
+                  "maximum": 64
+                }
+              },
+              "yaw": {
+                "type": "integer",
+                "minimum": -360,
+                "maximum": 360,
+                "default": 0,
+                "title": "朝向"
+              },
+              "scale": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 3,
+                "default": 1,
+                "title": "缩放"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "at"
+            ],
+            "title": "果摊"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z_\\u3400-\\u9fff][a-zA-Z0-9_.\\u3400-\\u9fff-]{0,63}$"
+              },
+              "type": {
+                "const": "cart"
+              },
+              "tag": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "data": {
+                "type": "object"
+              },
+              "at": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number",
+                  "minimum": -64,
+                  "maximum": 64
+                }
+              },
+              "yaw": {
+                "type": "integer",
+                "minimum": -360,
+                "maximum": 360,
+                "default": 0,
+                "title": "朝向"
+              },
+              "scale": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 3,
+                "default": 1,
+                "title": "缩放"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "at"
+            ],
+            "title": "木车"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z_\\u3400-\\u9fff][a-zA-Z0-9_.\\u3400-\\u9fff-]{0,63}$"
+              },
+              "type": {
+                "const": "lantern"
+              },
+              "tag": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "data": {
+                "type": "object"
+              },
+              "at": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number",
+                  "minimum": -64,
+                  "maximum": 64
+                }
+              },
+              "yaw": {
+                "type": "integer",
+                "minimum": -360,
+                "maximum": 360,
+                "default": 0,
+                "title": "朝向"
+              },
+              "scale": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 3,
+                "default": 1,
+                "title": "缩放"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "at"
+            ],
+            "title": "路灯"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z_\\u3400-\\u9fff][a-zA-Z0-9_.\\u3400-\\u9fff-]{0,63}$"
+              },
+              "type": {
+                "const": "bench"
+              },
+              "tag": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "data": {
+                "type": "object"
+              },
+              "at": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number",
+                  "minimum": -64,
+                  "maximum": 64
+                }
+              },
+              "yaw": {
+                "type": "integer",
+                "minimum": -360,
+                "maximum": 360,
+                "default": 0,
+                "title": "朝向"
+              },
+              "scale": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 3,
+                "default": 1,
+                "title": "缩放"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "at"
+            ],
+            "title": "长椅"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z_\\u3400-\\u9fff][a-zA-Z0-9_.\\u3400-\\u9fff-]{0,63}$"
+              },
+              "type": {
+                "const": "sign"
+              },
+              "tag": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "data": {
+                "type": "object"
+              },
+              "at": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number",
+                  "minimum": -64,
+                  "maximum": 64
+                }
+              },
+              "yaw": {
+                "type": "integer",
+                "minimum": -360,
+                "maximum": 360,
+                "default": 0,
+                "title": "朝向"
+              },
+              "scale": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 3,
+                "default": 1,
+                "title": "缩放"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "at"
+            ],
+            "title": "路牌"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z_\\u3400-\\u9fff][a-zA-Z0-9_.\\u3400-\\u9fff-]{0,63}$"
+              },
+              "type": {
+                "const": "crates"
+              },
+              "tag": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "data": {
+                "type": "object"
+              },
+              "at": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number",
+                  "minimum": -64,
+                  "maximum": 64
+                }
+              },
+              "yaw": {
+                "type": "integer",
+                "minimum": -360,
+                "maximum": 360,
+                "default": 0,
+                "title": "朝向"
+              },
+              "scale": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 3,
+                "default": 1,
+                "title": "缩放"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "at"
+            ],
+            "title": "货箱"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z_\\u3400-\\u9fff][a-zA-Z0-9_.\\u3400-\\u9fff-]{0,63}$"
+              },
+              "type": {
+                "const": "hay"
+              },
+              "tag": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "data": {
+                "type": "object"
+              },
+              "at": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number",
+                  "minimum": -64,
+                  "maximum": 64
+                }
+              },
+              "yaw": {
+                "type": "integer",
+                "minimum": -360,
+                "maximum": 360,
+                "default": 0,
+                "title": "朝向"
+              },
+              "scale": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 3,
+                "default": 1,
+                "title": "缩放"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "at"
+            ],
+            "title": "草垛"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z_\\u3400-\\u9fff][a-zA-Z0-9_.\\u3400-\\u9fff-]{0,63}$"
+              },
+              "type": {
+                "const": "sheep"
+              },
+              "tag": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "data": {
+                "type": "object"
+              },
+              "at": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number",
+                  "minimum": -64,
+                  "maximum": 64
+                }
+              },
+              "yaw": {
+                "type": "integer",
+                "minimum": -360,
+                "maximum": 360,
+                "default": 0,
+                "title": "朝向"
+              },
+              "scale": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 3,
+                "default": 1,
+                "title": "缩放"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "at"
+            ],
+            "title": "绵羊"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z_\\u3400-\\u9fff][a-zA-Z0-9_.\\u3400-\\u9fff-]{0,63}$"
+              },
+              "type": {
+                "const": "boat"
+              },
+              "tag": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "data": {
+                "type": "object"
+              },
+              "at": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number",
+                  "minimum": -64,
+                  "maximum": 64
+                }
+              },
+              "yaw": {
+                "type": "integer",
+                "minimum": -360,
+                "maximum": 360,
+                "default": 0,
+                "title": "朝向"
+              },
+              "scale": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 3,
+                "default": 1,
+                "title": "缩放"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "at"
+            ],
+            "title": "小舟"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z_\\u3400-\\u9fff][a-zA-Z0-9_.\\u3400-\\u9fff-]{0,63}$"
+              },
+              "type": {
+                "const": "tent"
+              },
+              "tag": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "data": {
+                "type": "object"
+              },
+              "at": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number",
+                  "minimum": -64,
+                  "maximum": 64
+                }
+              },
+              "yaw": {
+                "type": "integer",
+                "minimum": -360,
+                "maximum": 360,
+                "default": 0,
+                "title": "朝向"
+              },
+              "scale": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 3,
+                "default": 1,
+                "title": "缩放"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "at"
+            ],
+            "title": "帐篷"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z_\\u3400-\\u9fff][a-zA-Z0-9_.\\u3400-\\u9fff-]{0,63}$"
+              },
+              "type": {
+                "const": "campfire"
+              },
+              "tag": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "data": {
+                "type": "object"
+              },
+              "at": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number",
+                  "minimum": -64,
+                  "maximum": 64
+                }
+              },
+              "yaw": {
+                "type": "integer",
+                "minimum": -360,
+                "maximum": 360,
+                "default": 0,
+                "title": "朝向"
+              },
+              "scale": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 3,
+                "default": 1,
+                "title": "缩放"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "at"
+            ],
+            "title": "营火"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z_\\u3400-\\u9fff][a-zA-Z0-9_.\\u3400-\\u9fff-]{0,63}$"
+              },
+              "type": {
+                "const": "spawn"
+              },
+              "tag": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "data": {
+                "type": "object"
+              },
+              "at": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number",
+                  "minimum": -64,
+                  "maximum": 64
+                }
+              },
+              "yaw": {
+                "type": "integer",
+                "minimum": -360,
+                "maximum": 360,
+                "default": 0,
+                "title": "朝向"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "at"
+            ],
+            "title": "出生点"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z_\\u3400-\\u9fff][a-zA-Z0-9_.\\u3400-\\u9fff-]{0,63}$"
+              },
+              "type": {
+                "const": "trigger"
+              },
+              "tag": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "data": {
+                "type": "object"
+              },
+              "at": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number",
+                  "minimum": -64,
+                  "maximum": 64
+                }
+              },
+              "radius": {
+                "type": "number",
+                "minimum": 0.25,
+                "maximum": 16,
+                "default": 2,
+                "title": "半径"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "at"
+            ],
+            "title": "触发区"
+          },
+          {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z_\\u3400-\\u9fff][a-zA-Z0-9_.\\u3400-\\u9fff-]{0,63}$"
+              },
+              "type": {
+                "const": "waypoint"
+              },
+              "tag": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 120
+              },
+              "data": {
+                "type": "object"
+              },
+              "at": {
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number",
+                  "minimum": -64,
+                  "maximum": 64
+                }
+              },
+              "yaw": {
+                "type": "integer",
+                "minimum": -360,
+                "maximum": 360,
+                "default": 0,
+                "title": "朝向"
+              }
+            },
+            "required": [
+              "id",
+              "type",
+              "at"
+            ],
+            "title": "路标点"
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "version",
+    "name",
+    "objects"
+  ]
+}

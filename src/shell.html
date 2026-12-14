@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>萤森小屿 · 造景手记</title>
+<style>/*STYLE*/</style>
+</head>
+<body>
+<main id="app">
+  <div id="sky"></div>
+  <canvas id="island" aria-label="可编辑的三维花园，左键种植或涂画，右键旋转，滚轮缩放"></canvas>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7" aria-hidden="true">
+        <path d="M19 4A17.5 17.5 0 0 0 6.5 32C10 36 16 39 23 38A17 17 0 0 0 38 26C26 34 10 19 19 4Z" fill="#f8d992" opacity=".96" stroke="none"/>
+        <path d="M11 33q8 2 17-8m-8 6q-5-1-5-7 5 0 5 7Zm4-3q-2-3-1-7 4 2 1 7Zm-2 2q1 6 9 2-4-4-9-2Z" fill="#d5e19a" stroke="#d5e19a" stroke-width="1"/>
+        <path fill="#ffe6a1" stroke="none" d="M30 3Q31 10 37 11Q31 12 30 19Q29 12 23 11Q29 10 30 3M39 15Q40 19 43 19Q40 20 39 23Q38 20 35 19Q38 19 39 15"/>
+      </svg>
+      <h1>萤森小屿</h1>
+    </div>
+    <button id="demo" class="rounded">造景演示</button>
+    <nav id="actions" class="panel"></nav>
+  </header>
+  <div id="status" role="status"></div>
+  <div id="progress" hidden><i></i></div>
+  <section id="tools" aria-label="造景工具">
+    <aside class="panel" id="options" hidden></aside>
+    <div id="brushes" class="panel"></div>
+    <div id="help">点击或拖动造景<span>·</span>右键旋转<span>·</span>滚轮缩放</div>
+  </section>
+  <aside class="panel" id="menu" hidden></aside>
+  <div id="loading">正在唤醒小岛…</div>
+</main>
+<script>/*SCRIPT*/</script>
+</body>
+</html>

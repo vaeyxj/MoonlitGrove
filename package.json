@@ -1,0 +1,10 @@
+{
+  "name":"moonlit-grove",
+  "version":"1.0.0",
+  "private":true,
+  "exports":{".":"./kit/runtime.js","./plan":"./kit/plan.js","./catalog":"./kit/catalog.js","./routes":"./kit/routes.js","./navigation":"./kit/navigation.js","./adventure":"./kit/adventure.js","./walker":"./studio/walker.js","./effects":"./studio/effects.js"},
+  "type":"module",
+  "scripts":{"build":"node build.mjs","dev":"node build.mjs --serve","scene":"node scripts/scene.mjs","studio":"node scripts/studio.mjs --serve","studio:build":"node scripts/studio.mjs","test":"node --test"},
+  "dependencies":{"three":"0.180.0"},
+  "devDependencies":{"esbuild":"0.25.11"}
+}

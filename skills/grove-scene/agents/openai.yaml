@@ -1,0 +1,4 @@
+interface:
+  display_name: "萤森造景"
+  short_description: "用萤森场景系统搭建地图，按对象 ID 改图、校验通路并导出游戏资源"
+  default_prompt: "用 $grove-scene 在萤森造景中搭一张有河流、桥和旅店的可试走地图。"

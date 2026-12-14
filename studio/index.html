@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>萤森造景 · 场景工坊</title><style>/*css*/</style></head>
+<body>
+<div id="sky"></div><div id="shadow"></div>
+<canvas id="view" aria-label="三维场景编辑区"></canvas>
+<header>
+  <div id="sceneBox" class="bar">
+    <button id="choose" aria-label="切换场景">
+      <svg id="crest" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 30V17a15 15 0 0 1 30 0v13L20 37Z" fill="#2f574b" stroke="#2f574b"/>
+        <circle cx="26" cy="13" r="4" fill="#fcdb91" stroke="none"/>
+        <path d="M12 25V18l6-5 6 5v7m-14-5 8-7 8 7m-9 6v-5h3v5m-12 0q8-2 14 1t10-1M13 30q7-1 11 1m5-7v-6m-2 4 2-4 2 4" stroke="#fff0c3" stroke-width="1.5"/>
+      </svg>
+      <span id="title"></span><i data-icon="down"></i>
+    </button>
+    <b></b>
+    <button id="undo" title="撤销 Ctrl+Z" data-icon="undo"></button><button id="redo" title="重做 Ctrl+Y" data-icon="redo"></button>
+  </div>
+  <div id="actions">
+    <div class="bar">
+      <button id="season" title="季节与光照" data-icon="sun"></button>
+      <button id="objects" title="对象清单" data-icon="layers"></button>
+      <button id="files" title="导入与导出" data-icon="file"></button>
+    </div>
+    <button id="walk" class="green"><i data-icon="play"></i><span>进入场景</span></button>
+  </div>
+</header>
+<div id="journey" hidden>
+  <button id="visits" class="bar" aria-expanded="false" aria-label="沿途互动">
+    <svg viewBox="0 0 38 38" fill="none"><circle cx="19" cy="19" r="18" fill="#2a594b"/><circle cx="19" cy="19" r="12" stroke="#f5d78d"/><path d="m26 10-4 12-11 6 5-12Z" fill="#ffdfa0"/><path d="m11 28 5-12 6 6Z" fill="#fa8358"/></svg>
+    <span><strong id="placeName"></strong><small id="visitCount"></small></span><i data-icon="down"></i>
+  </button>
+  <div id="places" class="sheet" hidden></div>
+  <div id="travelTools" class="bar">
+    <button id="phase" title="切换时段"><i data-icon="sun"></i><span id="phaseName"></span></button>
+    <b></b><button id="perspective" title="切换视角"><i data-icon="eye"></i><span id="lookName"></span></button>
+  </div>
+  <button id="cue" hidden aria-label="前往互动目标"></button>
+  <button id="use"><kbd>E</kbd><strong id="verb"></strong></button>
+</div>
+<div id="maps" class="sheet" hidden></div>
+<aside id="inspector" class="sheet" hidden></aside>
+<div id="camera" class="bar">
+  <button data-icon="plus" title="拉近" id="plus"></button>
+  <button data-icon="minus" title="拉远" id="minus"></button>
+  <b></b><button data-icon="home" title="视角复位 R" id="reset"></button>
+  <button data-icon="eye" title="纯净预览 H" id="clean"></button>
+</div>
+<section id="shelf">
+  <div id="tools" class="bar">
+    <button data-icon="pointer" title="选择与移动 V" id="pick"></button>
+    <button data-icon="erase" title="删除工具 E" id="erase"></button>
+  </div>
+  <div id="library" class="bar">
+    <nav id="tabs" aria-label="素材分类"></nav>
+    <div id="tray"></div>
+  </div>
+</section>
+<div id="help"></div><div id="notice" role="status"></div>
+<button id="exit" hidden>返回编辑</button>
+<input type="file" accept=".json,application/json" id="input" hidden>
+<div id="loading">正在铺设草地…</div>
+<script>/*js*/</script></body></html>
